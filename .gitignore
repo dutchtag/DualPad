@@ -17,3 +17,6 @@ assets/_preview.png
 .idea/
 Thumbs.db
 desktop.ini
+
+# Local session logs (personal, never publish)
+CC-Session-Logs/
