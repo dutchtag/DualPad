@@ -1,0 +1,6 @@
+hidapi
+vgamepad
+PySide6-Essentials
+PyAudioWPatch
+numpy
+scipy

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output (the .exe goes into a GitHub release, not into the repository)
+build/
+dist/
+*.zip
+
+# Generated preview
+assets/_preview.png
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
