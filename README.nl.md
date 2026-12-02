@@ -27,8 +27,8 @@ niet heeft (bijvoorbeeld adaptieve triggers op een Xbox-controller), meldt DualP
 | Oplossingen | Snelle controle die automatisch meekijkt (controller, drivers, virtuele controller, andere programma's, Steam, hidusbf, haptiek) en 15 veelvoorkomende problemen met stappen en knoppen die meteen naar de oplossing gaan, met zoekfunctie |
 
 ## Taal
-DualPad is er in het **Nederlands, Engels en Turks** (Instellingen → Taal). Bij de eerste start volgt
-het de taal van Windows. Wisselen gaat meteen, zonder herstart.
+DualPad is er in het **Nederlands, Engels en Turks** (Instellingen → Taal). Bij de eerste start is
+het Engels. Wisselen gaat meteen, zonder herstart.
 
 De controller verschijnt in games als een **Xbox 360**- of een **DualShock 4**-controller (via ViGEmBus).
 Standaard gebeurt dat pas **tijdens een game** (een programma op volledig scherm, of een game die aan

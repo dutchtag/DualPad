@@ -21,7 +21,7 @@
 | **1000 Hz polling** | Live polling rate measurement and a guided, verified setup of [hidusbf](https://github.com/LordOfMice/hidusbf) to raise USB polling to 500/1000 Hz. |
 | **Profiles** | Per-game profiles that switch automatically when the game is in the foreground. Import/export. |
 | **Solutions page** | A quick check that watches for common problems (missing driver, Steam taking over the touchpad, another controller tool running, …) with one-click fixes. |
-| **Three languages** | English, Dutch and Turkish, switchable live. |
+| **Three languages** | English (default), Dutch and Turkish, switchable live in Settings. |
 
 Supported controllers: **DualSense** (PS5), **DualSense Edge**, **DualShock 4** (PS4) over USB or Bluetooth,
 and **Xbox** controllers (XInput).
