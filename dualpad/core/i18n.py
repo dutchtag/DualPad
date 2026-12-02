@@ -10,10 +10,9 @@ The Dutch source text is the key. Translations live in i18n_*.py data modules as
 has both translations with the same {placeholders}.
 """
 
-import locale
-
 LANGUAGES = {"nl": "Nederlands", "en": "English", "tr": "Türkçe"}
-_lang = "nl"
+DEFAULT_LANGUAGE = "en"     # until the user picks one in Settings
+_lang = "nl"                # the source language; set_language() runs at startup
 _table = None
 misses = set()           # texts asked for in en/tr without a translation (used by tests)
 
@@ -40,20 +39,9 @@ def upper(text):
     return text.upper()
 
 
-def system_language():
-    """Best guess from Windows: Turkish -> tr, Dutch -> nl, anything else -> en."""
-    try:
-        import ctypes
-        lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF
-        return {0x1F: "tr", 0x13: "nl"}.get(lang_id, "en")
-    except Exception:
-        code = (locale.getlocale()[0] or "").lower()
-        return "tr" if code.startswith("tr") else "nl" if code.startswith(("nl", "dutch")) else "en"
-
-
 def set_language(code):
     global _lang
-    _lang = code if code in LANGUAGES else "nl"
+    _lang = code if code in LANGUAGES else DEFAULT_LANGUAGE
 
 
 def language():

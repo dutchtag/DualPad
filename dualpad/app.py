@@ -115,7 +115,7 @@ def main():
     app.setWindowIcon(app_icon())
 
     engine = Engine()
-    i18n.set_language(engine.settings.get("language") or i18n.system_language())
+    i18n.set_language(engine.settings.get("language") or i18n.DEFAULT_LANGUAGE)
     tray = QSystemTrayIcon(app_icon())
     tray.setToolTip("DualPad")
 

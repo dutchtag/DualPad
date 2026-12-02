@@ -317,7 +317,7 @@ DEFAULT_SETTINGS = {
     "notify_battery": True,
     "idle_off_minutes": 0,         # Bluetooth: switch the controller off after inactivity (0 = never)
     "ds4_bt_poll_ms": 4,           # DualShock 4 over Bluetooth: report interval (4 ms = 250 Hz)
-    "language": "",                # nl | en | tr; empty = follow Windows
+    "language": "",                # nl | en | tr; empty = English
 }
 
 

@@ -106,6 +106,21 @@ def battery_from_ds4_status(status):
     return min(cap * 10 + 5, 100), "discharging"
 
 
+def bluetooth_from_path(path):
+    """True/False from the HID path: Bluetooth HID devices carry the HID service id {00001124-...},
+    USB ones are an interface of a composite device (...&MI_xx...). None if neither.
+
+    The path is reliable from the first moment; the reports are not: Windows pads every input report to
+    the device's longest report, so the short report a Bluetooth controller sends before it switches to
+    full mode looks exactly like a 64-byte USB report."""
+    p = (path.decode("utf-8", "ignore") if isinstance(path, bytes) else str(path or "")).lower()
+    if "00001124" in p:
+        return True
+    if "&mi_" in p:
+        return False
+    return None
+
+
 class HidController:
     """A controller read through HID on its own thread. Subclasses implement the protocol."""
 
@@ -166,6 +181,7 @@ class HidController:
         import hid
         self._dev = hid.device()
         self._dev.open_path(self.info["path"])
+        self.bluetooth = bluetooth_from_path(self.info["path"])   # None: fall back to the first report
         try:
             self._init_device()
         except Exception:

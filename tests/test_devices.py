@@ -71,6 +71,13 @@ class DS4Tests(unittest.TestCase):
         self.assertTrue(dualsense.is_physical(real_bt))
         self.assertFalse(dualsense.is_physical(virtual))
 
+    def test_connection_from_path(self):
+        # a Bluetooth controller's first (short, zero-padded) report looks like USB; the path decides
+        from dualpad.core.device_base import bluetooth_from_path
+        self.assertTrue(bluetooth_from_path(b"\\\\?\\HID#{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c"))
+        self.assertFalse(bluetooth_from_path(b"\\\\?\\HID#VID_054C&PID_0CE6&MI_03#a&1234abcd&0&0000"))
+        self.assertIsNone(bluetooth_from_path(""))
+
     def test_battery(self):
         self.assertEqual(battery_from_ds4_status(0x15), (55, "charging"))
         self.assertEqual(battery_from_ds4_status(0x1B), (100, "full"))
